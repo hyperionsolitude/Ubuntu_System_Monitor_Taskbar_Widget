@@ -24,8 +24,10 @@ if [[ -f "$AUTOSTART_FILE" ]]; then
 fi
 
 echo "[*] Checking for any remaining processes..."
+# shellcheck disable=SC2009
 if ps aux | grep -i "system_tray_monitor\|tray.*monitor" | grep -v grep >/dev/null 2>&1; then
   echo "[!] Warning: Some monitor process(es) still running. You may need to restart your session."
+  # shellcheck disable=SC2009
   ps aux | grep -i "system_tray_monitor\|tray.*monitor" | grep -v grep
 else
   echo "[✓] All monitor processes stopped successfully."

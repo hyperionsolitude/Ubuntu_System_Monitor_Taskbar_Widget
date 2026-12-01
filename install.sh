@@ -11,6 +11,7 @@ if [[ ! -f "$SCRIPT_FILE" ]]; then
 fi
 
 echo "[*] Checking for existing installations..."
+# shellcheck disable=SC2009
 if ps aux | grep -i "system_tray_monitor\|tray.*monitor" | grep -v grep >/dev/null 2>&1; then
   echo "[!] Found existing monitor process(es). Stopping them..."
   pkill -f "system_tray_monitor.py" || true
@@ -50,6 +51,7 @@ else
 fi
 
 echo "[*] Installing packages: $CORE_PACKAGES"
+# shellcheck disable=SC2086
 sudo apt-get install -y $CORE_PACKAGES
 
 echo "[*] GPU detection summary:"
