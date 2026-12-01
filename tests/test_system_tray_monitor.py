@@ -52,9 +52,10 @@ def test_format_disk_rate_fixed():
     assert "1.0" in out
 
 
-def test_rate_tracker_delta():
+def test_rate_tracker_update_returns_four_rates():
     rt = mod.RateTracker()
-    rt.update_disk(100, 200)
-    d_read, d_write = rt.update_disk(160, 260)
-    assert d_read > 0
-    assert d_write > 0
+    first = rt.update()
+    second = rt.update()
+    assert len(first) == 4
+    assert len(second) == 4
+    assert all(isinstance(x, float) for x in second)
